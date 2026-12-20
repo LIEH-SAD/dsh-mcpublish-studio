@@ -69,7 +69,8 @@ mcpublish-studio-plugin/
 
 ```powershell
 # 在插件目录内
-node scripts/build-client.mjs       # 用工作区 ../.tools 中的 esbuild 重新生成 lib/client.js
+npm install --no-save esbuild       # 仅构建客户端时需要（若工作区 ../.tools 已有 esbuild 可跳过）
+node scripts/build-client.mjs       # 重新生成 lib/client.js
 node --test test/host.test.mjs      # Host API 集成测试（真实 HTTP + 临时数据目录）
 node --test test/client.test.mjs    # 打包产物契约 + 中英文服务端渲染冒烟测试
 node --test test/store.test.mjs     # 草稿规则：项目切换替换目标、Webhook 可选 Token 等

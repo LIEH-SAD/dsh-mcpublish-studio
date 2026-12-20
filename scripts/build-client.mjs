@@ -8,9 +8,28 @@ import { createRequire } from 'node:module';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 
-// esbuild lives in the workspace build-tools directory (<workspace>/.tools).
-const require = createRequire(path.resolve(root, '..', '.tools', 'tools.cjs'));
-const esbuild = require('esbuild');
+// esbuild is only a build-time tool. Resolve it from the plugin's own
+// node_modules first, then from the workspace build-tools directory that the
+// original development checkout used (<workspace>/.tools).
+function loadEsbuild() {
+  const bases = [
+    path.join(root, 'package.json'),
+    path.resolve(root, '..', '.tools', 'tools.cjs'),
+  ];
+  for (const base of bases) {
+    try {
+      return createRequire(base)('esbuild');
+    } catch {
+      // try the next location
+    }
+  }
+  return null;
+}
+const esbuild = loadEsbuild();
+if (!esbuild) {
+  console.error('esbuild not found. Run "npm install --no-save esbuild" in the plugin directory, then retry.');
+  process.exit(1);
+}
 
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
 const entry = path.join(root, 'client-src', 'index.jsx');
