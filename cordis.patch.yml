@@ -1,0 +1,5 @@
+# MCPublish Studio bundle patch: inserts the Host half (JSON API under
+# /mcpublish-studio/api). The Client half registers the settings section.
+- insert:
+    - id: mcpublish-studio
+      name: dsh-mcpublish-studio
