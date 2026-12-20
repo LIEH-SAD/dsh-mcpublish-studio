@@ -4,7 +4,14 @@ import zhCN from './locales/zh-CN.js';
 const EXTRA = {
   'en-US': {
     dsh: {
-      followHost: 'Language, light/dark theme, and text size follow your DeepSeek Harness settings. Platform tokens typed here stay in this browser only.',
+      followHost: 'Language, light/dark theme, and text size follow your DeepSeek Harness settings.',
+      hostStored: 'In DSH credentials',
+      hostToken: 'DSH-stored token',
+      hostSaved: 'Synced to the DSH credential store. Agent tools (mcpublish_*) on this host can now publish with these tokens.',
+      hostSaveFailed: 'Saved in this browser, but writing to the DSH credential store failed: {error}',
+      hostClearedFailed: 'Cleared in this browser, but cleaning the DSH credential store failed: {error}',
+      securityNote: 'Tokens stay in this browser by default. "Save credentials" also writes them into the local DSH credential store so the mcpublish_* agent tools can publish on this machine; they are never written to release history or logs, and tokens in logs are redacted.',
+      agentHint: 'AI assistants can use the mcpublish_* tools to read the workspace, import JARs, run preflight checks, publish, and export workflows.',
       sectionTitle: 'MCPublish Studio',
       toolsTab: 'Credentials & tools',
       toolsTitle: 'Credentials & tools',
@@ -19,7 +26,14 @@ const EXTRA = {
   },
   'zh-CN': {
     dsh: {
-      followHost: '界面语言、浅色/深色主题与字号跟随 DeepSeek Harness 的设置；这里填写的平台 Token 只保存在当前浏览器中。',
+      followHost: '界面语言、浅色/深色主题与字号跟随 DeepSeek Harness 的设置。',
+      hostStored: '已存入 DSH 凭据库',
+      hostToken: 'DSH 凭据库 Token',
+      hostSaved: '已同步到 DSH 凭据库，AI 助手可通过 mcpublish_* 工具使用它发布。',
+      hostSaveFailed: '已保存在当前浏览器，但写入 DSH 凭据库失败：{error}',
+      hostClearedFailed: '已清除当前浏览器的凭据，但清理 DSH 凭据库失败：{error}',
+      securityNote: '平台 Token 默认只保存在当前浏览器；点击「保存凭据」后还会写入本机 DSH 凭据库，供 AI 助手的 mcpublish_* 工具在本机发布时使用。Token 不会写进发布历史，日志中的 Token 会被脱敏。',
+      agentHint: 'AI 助手可以通过 mcpublish_* 工具读取工作区、导入 JAR、Dry Run 预检、正式发布与导出工作流。',
       sectionTitle: 'MCPublish 发布台',
       toolsTab: '凭据与工具',
       toolsTitle: '凭据与工具',

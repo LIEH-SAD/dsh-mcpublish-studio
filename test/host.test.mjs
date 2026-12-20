@@ -61,7 +61,7 @@ test('GET /state returns an empty workspace with app metadata', async () => {
   assert.equal(status, 200);
   assert.equal(json.app.name, 'MCPublish Studio');
   assert.equal(json.app.dataDir, dataDir);
-  assert.equal(json.app.version, '0.1.0');
+  assert.equal(json.app.version, '0.2.0');
   assert.deepEqual(json.projects, []);
   assert.deepEqual(json.artifacts, []);
   assert.deepEqual(json.runs, []);

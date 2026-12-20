@@ -19,6 +19,7 @@ export function OverviewView({ app }) {
   const projects = server.projects || [];
   const runs = server.runs || [];
   const envTokens = server.envTokens || {};
+  const storedTokens = server.storedTokens || {};
 
   const totalBytes = artifacts.reduce((sum, artifact) => sum + (artifact.size || 0), 0);
   const platformLinks = projects.reduce(
@@ -146,7 +147,8 @@ export function OverviewView({ app }) {
           {TARGET_ORDER.map((platform) => {
             const hasEnv = Boolean(envTokens[platform]);
             const hasLocal = Boolean(tokens[platform]);
-            const ready = hasEnv || hasLocal;
+            const hasHost = Boolean(storedTokens[platform]);
+            const ready = hasEnv || hasLocal || hasHost;
             return (
               <button type="button" className="mcp-list-row mcp-list-row--btn" key={platform} onClick={() => setTab('settings')}>
                 <PlatformMark platform={platform} />
@@ -155,7 +157,9 @@ export function OverviewView({ app }) {
                     {t(`platform.${platform}.label`)}
                   </span>
                   <span className="mcp-list-row__meta">
-                    {ready ? t(hasEnv ? 'dashboard.envToken' : 'dashboard.browserToken') : t('dashboard.noCredentials')}
+                    {ready
+                      ? t(hasEnv ? 'dashboard.envToken' : hasLocal ? 'dashboard.browserToken' : 'dsh.hostToken')
+                      : t('dashboard.noCredentials')}
                   </span>
                 </span>
                 <Badge tone={ready ? 'success' : 'idle'}>{ready ? t('common.ready') : t('common.setup')}</Badge>

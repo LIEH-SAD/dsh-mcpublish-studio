@@ -55,6 +55,7 @@ const run = {
 const server = {
   app: { name: 'MCPublish Studio', version: '0.1.0', maxUpload: 209715200, node: 'v24.0.0', dataDir: 'C:/Users/demo/.dsh/mcpublish-studio' },
   envTokens: { modrinth: false, curseforge: true, github: false, hangar: false },
+  storedTokens: { modrinth: true, curseforge: false, github: false, hangar: false, webhook: false },
   projects: [
     {
       id: 'prj_1',

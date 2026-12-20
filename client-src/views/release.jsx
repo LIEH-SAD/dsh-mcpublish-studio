@@ -665,15 +665,18 @@ function TargetsCard({ app }) {
         {TARGET_ORDER.map((platform) => {
           const target = draft.targets[platform];
           const envTokens = app.server.envTokens || {};
+          const storedTokens = app.server.storedTokens || {};
           const statusText = tokenOptional(platform)
             ? app.tokens[platform]
               ? t('token.statusSet')
               : t('common.optional')
             : app.tokens[platform]
               ? t('token.statusSet')
-              : envTokens[platform]
-                ? t('token.statusEnv')
-                : t('token.statusNeeded');
+              : storedTokens[platform]
+                ? t('dsh.hostToken')
+                : envTokens[platform]
+                  ? t('token.statusEnv')
+                  : t('token.statusNeeded');
           return (
             <div className={`mcp-target ${target.enabled ? 'is-on' : ''}`} key={platform}>
               <div className="mcp-target__head">
@@ -779,13 +782,14 @@ function PublishSummary({ app }) {
   const { draft, tokens, server, publishing, publishError } = app;
   const artifacts = server.artifacts || [];
   const envTokens = server.envTokens || {};
+  const storedTokens = server.storedTokens || {};
   const selected = selectedArtifacts(draft, artifacts);
   const primary = primaryArtifact(draft, artifacts);
   const enabledTargets = TARGET_ORDER.filter((platform) => draft.targets[platform].enabled);
   const readyTargets = enabledTargets.filter((platform) => {
     const target = draft.targets[platform];
     if (tokenOptional(platform)) return true;
-    return Boolean(target.token || tokens[platform] || envTokens[platform]);
+    return Boolean(target.token || tokens[platform] || storedTokens[platform] || envTokens[platform]);
   });
   const credentialsDone = draft.dryRun || (enabledTargets.length > 0 && readyTargets.length === enabledTargets.length);
   const checks = [

@@ -49,7 +49,23 @@ export function SettingsView({ app }) {
   const { server, draft, tokens, prefs } = app;
   const [workflow, setWorkflow] = React.useState(null);
   const [generating, setGenerating] = React.useState(false);
+  const [hostStored, setHostStored] = React.useState(null);
   const envTokens = server.envTokens || {};
+
+  React.useEffect(() => {
+    let cancelled = false;
+    api
+      .getHostTokens()
+      .then((result) => {
+        if (!cancelled) setHostStored(result.stored || {});
+      })
+      .catch(() => {
+        if (!cancelled) setHostStored(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const generate = async () => {
     setGenerating(true);
@@ -77,13 +93,27 @@ export function SettingsView({ app }) {
       for (const target of Object.values(next.targets)) target.token = '';
       return next;
     });
-    app.notify(t('settings.tokensCleared'), '', 'info');
+    try {
+      const result = await api.clearHostTokens();
+      setHostStored(result.stored || {});
+      app.notify(t('settings.tokensCleared'), '', 'info');
+    } catch (error) {
+      app.notify(t('settings.tokensCleared'), t('dsh.hostClearedFailed', { error: error.message }), 'error');
+    }
   };
 
-  const saveTokens = () => {
+  const saveTokens = async () => {
     app.setDraft((current) => current);
     app.setTokens((current) => ({ ...current }));
-    app.notify(t('settings.tokensSaved'), t('settings.tokensSavedBody'), 'success');
+    const values = { ...tokens };
+    for (const platform of [...TOKEN_PLATFORMS, 'webhook']) values[platform] = tokens[platform] || '';
+    try {
+      const result = await api.saveHostTokens(values);
+      setHostStored(result.stored || {});
+      app.notify(t('settings.tokensSaved'), t('dsh.hostSaved'), 'success');
+    } catch (error) {
+      app.notify(t('settings.tokensSaved'), t('dsh.hostSaveFailed', { error: error.message }), 'error');
+    }
   };
 
   const toggleRemember = (checked) => {
@@ -136,7 +166,10 @@ export function SettingsView({ app }) {
       </div>
       <div className="mcp-callout is-info">
         <Icon name="info" size={14} />
-        <div>{t('dsh.followHost')}</div>
+        <div>
+          <div>{t('dsh.followHost')}</div>
+          <div className="mcp-mt4">{t('dsh.agentHint')}</div>
+        </div>
       </div>
 
       <Card title={t('settings.credentialsTitle')} icon="key" subtitle={t('settings.credentialsDesc')}>
@@ -169,8 +202,13 @@ export function SettingsView({ app }) {
                       {t('settings.envDetected', { name: meta.tokenEnv })}
                     </Badge>
                   ) : null}
+                  {hostStored?.[platform] ? <Badge tone="success">{t('dsh.hostStored')}</Badge> : null}
                   <span className="mcp-tiny mcp-muted">
-                    {tokens[platform] ? t('settings.storedBrowser') : t('common.notConfigured')}
+                    {tokens[platform]
+                      ? t('settings.storedBrowser')
+                      : hostStored?.[platform]
+                        ? t('dsh.hostToken')
+                        : t('common.notConfigured')}
                   </span>
                 </div>
               </div>
@@ -193,7 +231,7 @@ export function SettingsView({ app }) {
         </div>
         <div className="mcp-callout is-info mcp-mt12">
           <Icon name="shield" size={14} />
-          <div>{t('settings.securityNote')}</div>
+          <div>{t('dsh.securityNote')}</div>
         </div>
       </Card>
 

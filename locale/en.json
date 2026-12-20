@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "MCPublish Studio",
-    "description": "Publish Minecraft mods and plugins without leaving DeepSeek Harness. Open Settings → MCPublish Studio to upload JAR builds, read their mod metadata, compose a release, run a dry-run preflight, and publish to Modrinth, CurseForge, GitHub Releases, Hangar, or a custom webhook. Also keeps a project library, artifact library, release history with logs, and an mc-publish workflow generator. Platform tokens are kept in this browser's local storage unless the matching environment variable is set; data lives in ~/.dsh/mcpublish-studio. Language and theme follow DeepSeek Harness."
+    "description": "Publish Minecraft mods and plugins without leaving DeepSeek Harness. Open Settings → MCPublish Studio to upload JAR builds, read their mod metadata, compose a release, run a dry-run preflight, and publish to Modrinth, CurseForge, GitHub Releases, Hangar, or a custom webhook. Also keeps a project library, artifact library, release history with logs, and an mc-publish workflow generator. Agent tools (mcpublish_state, mcpublish_projects, mcpublish_artifacts, mcpublish_publish, mcpublish_runs, mcpublish_workflow) expose the same operations to the model; tokens saved with Save credentials are kept in the local DSH credential store, environment variables also work. Data lives in ~/.dsh/mcpublish-studio. Language and theme follow DeepSeek Harness."
   }
 }

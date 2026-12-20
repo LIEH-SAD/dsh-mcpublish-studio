@@ -79,6 +79,9 @@ export function uploadArtifact(file, onProgress) {
 
 export const api = {
   getState: () => request('/state'),
+  getHostTokens: () => request('/tokens'),
+  saveHostTokens: (tokens) => request('/tokens', { method: 'PUT', body: { tokens } }),
+  clearHostTokens: () => request('/tokens', { method: 'DELETE' }),
   saveProject: (project) => request('/projects', { method: 'POST', body: project }),
   deleteProject: (id) => request(`/projects/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   deleteArtifact: (id) => request(`/artifacts/${encodeURIComponent(id)}`, { method: 'DELETE' }),
